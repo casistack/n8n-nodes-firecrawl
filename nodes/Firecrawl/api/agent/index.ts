@@ -10,7 +10,7 @@ import {
 import { buildApiProperties, createOperationNotice, extractUrls, convertToSchema } from '../common';
 
 const name = 'agent';
-const displayName = 'Agent - AI-powered web data extraction (waits for completion)';
+const displayName = 'Agent - AI web data extraction';
 export const operationName = 'agent';
 export const resourceName = 'Agent';
 

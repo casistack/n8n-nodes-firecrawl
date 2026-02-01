@@ -1245,12 +1245,30 @@ export function createScrapeOptionsProperty(
 }
 
 /**
+ * Maximum character length for operation action/displayName strings.
+ *
+ * When this node is used as an AI Agent tool (usableAsTool: true), n8n
+ * constructs tool names by combining the node name with the operation action.
+ * OpenAI and other LLM providers enforce a 64-character limit on tool names.
+ * With the "firecrawl" prefix and n8n's naming convention, ~15 characters are
+ * consumed by the prefix, leaving ~49 for the action text. We use 45 as a safe
+ * maximum to account for variation across n8n versions.
+ */
+const MAX_TOOL_ACTION_LENGTH = 45;
+
+/**
  * Creates a standard API operation option
  * @param name - The name of the operation
- * @param action - The display name for the action
+ * @param action - The display name for the action (keep ≤ MAX_TOOL_ACTION_LENGTH chars)
  * @returns A node property option for the operation
  */
 export function createOperationOption(name: string, action: string): INodePropertyOptions {
+	if (action.length > MAX_TOOL_ACTION_LENGTH) {
+		console.warn(
+			`[Firecrawl] Operation "${name}" action is ${action.length} chars ` +
+			`(max ${MAX_TOOL_ACTION_LENGTH}). This may break AI Agent tool usage.`,
+		);
+	}
 	return {
 		name: action,
 		value: name,

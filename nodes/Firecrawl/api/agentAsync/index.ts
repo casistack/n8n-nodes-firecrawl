@@ -7,7 +7,7 @@ import {
 import { buildApiProperties, createOperationNotice, extractUrls, convertToSchema } from '../common';
 
 const name = 'agentAsync';
-const displayName = 'Agent (Async) - Returns job ID for manual polling';
+const displayName = 'Agent (Async) - Returns job ID';
 export const operationName = 'agentAsync';
 export const resourceName = 'Agent';
 

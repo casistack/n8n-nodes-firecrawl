@@ -7,7 +7,7 @@ import {
 import { buildApiProperties, createOperationNotice, createScrapeOptionsProperty } from '../common';
 
 const name = 'extract';
-const displayName = 'Extract structured data from websites using AI';
+const displayName = 'Extract structured data using AI';
 export const operationName = 'extract';
 export const resourceName = 'Extract';
 
